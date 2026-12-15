@@ -1,0 +1,37 @@
+# Isolated stack. `core` has internal: true, so containers on it have NO route out.
+# Only the gateway also joins `edge`, and its port is bound to loopback.
+# Pin every image by digest before use (docker buildx imagetools inspect <image>).
+services:
+  ollama:
+    image: ollama/ollama:0.5.4          # TODO pin @sha256 digest
+    networks: [core]
+    volumes: [ollama:/root/.ollama]
+    security_opt: ["no-new-privileges:true"]
+    # GPU: add `deploy.resources.reservations.devices` for NVIDIA
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4        # TODO pin @sha256 digest
+    networks: [core]
+    volumes: [qdrant:/qdrant/storage]
+    security_opt: ["no-new-privileges:true"]
+
+  agent:
+    build: { context: ../.., dockerfile: deploy/compose/Dockerfile }
+    networks: [core, edge]
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      MODEL_BASE_URL: http://ollama:11434/v1
+      QDRANT_URL: http://qdrant:6333
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [ollama, qdrant]
+
+networks:
+  core: { internal: true }
+  edge: {}
+
+volumes:
+  ollama: {}
+  qdrant: {}

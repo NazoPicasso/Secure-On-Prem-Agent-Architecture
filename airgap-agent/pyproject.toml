@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airgap-agent"
+version = "0.1.0"
+description = "Tool-using agents on local open-weight models with no outbound network access"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []  # core is stdlib-only on purpose: fewer packages to vet for offline import
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+agent = ["langgraph"]
+rag = ["qdrant-client"]
+gateway = ["fastapi", "uvicorn", "pyjwt"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,3 @@
+{"id": "calc-1", "type": "tool_use", "prompt": "What is (17 * 23) + 5? Use the calculator tool.", "gold": "396"}
+{"id": "extract-1", "type": "extraction", "prompt": "Return JSON with keys name and year from: 'The Apollo 11 mission landed in 1969.' Reply with JSON only.", "gold": {"name": "Apollo 11", "year": 1969}}
+{"id": "qa-1", "type": "qa", "prompt": "In one word, what is the capital of France?", "gold": "Paris"}

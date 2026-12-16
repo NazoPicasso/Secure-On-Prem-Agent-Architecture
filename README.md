@@ -1,8 +1,8 @@
 # AirGap Agent: Running Agentic AI Fully On-Prem for Sensitive Environments
 
-> A reference architecture and benchmark for tool-using agents that run entirely on local, open-weight models, with no outbound network access, and an honest comparison against hosted APIs.
+> A reference architecture & benchmark for tool-using agents that run entirely on local, open-weight models, with no outbound network access, and an honest comparison against hosted APIs.
 
-**Status:** 🚧 In design | **Data:** public + synthetic only | **License:** MIT
+**Status:** In design | **Data:** public + synthetic only | **License:** MIT
 
 ---
 
